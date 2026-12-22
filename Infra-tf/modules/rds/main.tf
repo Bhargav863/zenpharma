@@ -29,7 +29,9 @@ module "rds" {
   source  = "terraform-aws-modules/rds/aws"
   version = "~> 7.0"
 
-  identifier = "${var.project}-${var.env}-postgres"
+  identifier = lower(
+    replace("${var.project}-${var.env}-postgres", "_", "-")
+  )
 
   engine               = "postgres"
   engine_version       = "17.9"
