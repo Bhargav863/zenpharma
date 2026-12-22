@@ -15,12 +15,12 @@ module "eks" {
   enable_irsa                              = true
 
   addons = {
-    vpc_cni = {
+    vpc-cni = {
       most_recent    = true
       before_compute = true
     }
     kube-proxy             = { most_recent = true }
-    core-dns               = { most_recent = true }
+    coredns                = { most_recent = true }
     eks-pod-identity-agent = { most_recent = true }
   }
 

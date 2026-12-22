@@ -101,7 +101,7 @@ resource "aws_iam_role" "argocd_role" {
   assume_role_policy = data.aws_iam_policy_document.argocd_assume_role.json
 
   tags = {
-    Name    = "${var.project}-${var.env}-eso-role"
+    Name    = "${var.project}-${var.env}-argocd-role"
     project = var.project
     env     = var.env
   }
@@ -140,7 +140,7 @@ resource "aws_iam_role" "alb_controller_role" {
   assume_role_policy = data.aws_iam_policy_document.alb_controller_assume_role.json
 
   tags = {
-    Name    = "${var.project}-${var.env}-eso-role"
+    Name    = "${var.project}-${var.env}-alb-controller-role"
     project = var.project
     env     = var.env
   }
