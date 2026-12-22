@@ -24,7 +24,7 @@ variable "subnet_ids" {
   type        = list(string)
 }
 
-variable "instance_type" {
+variable "instance_types" {
   description = "specify the instance type"
   type        = list(string)
   default     = ["c7i-flex.large"]
