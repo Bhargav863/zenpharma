@@ -36,7 +36,7 @@ module "eks" {
   tags = {
     Project   = var.project
     Env       = var.env
-    managedby = terraform
+    managedby = "terraform"
   }
 
 }

@@ -25,7 +25,7 @@ provider "aws" {
     tags = {
       Project     = "pharma"
       environment = "dev"
-      Managedby   = "terraform"
+      managedby   = "terraform"
     }
   }
 }
