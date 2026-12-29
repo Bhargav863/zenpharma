@@ -1,7 +1,7 @@
 locals {
   Project     = "Pharma"
   environment = "dev"
-  Region      = "ap-south-1"
+  Region      = "us-east-1"
 }
 
 data "aws_caller_identity" "current" {}
