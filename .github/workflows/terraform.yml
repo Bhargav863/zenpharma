@@ -43,7 +43,7 @@ jobs:
         runs-on: ubuntu-latest
         defaults:
             run:
-                working-directory: envs/dev
+                working-directory: Infra-tf/envs/dev
         steps:
             - uses: actions/checkout@v5
 
@@ -78,7 +78,7 @@ jobs:
                   terraform plan \
                   -var="db_password=${{ secrets.DEV_DB_PASSWORD }}" \
                   -var="jwt_secret=${{ secrets.DEV_JWT_SECRET }}" \
-                  -var="github_org=${{ vars.GH_ORG }}" \
+                  -var="github_repo=${{ vars.GH_ORG }}" \
                   -out=tfplan \
                   -no-color
               continue-on-error: true
@@ -112,7 +112,7 @@ jobs:
             name: dev # ← pauses here and waits for manual approval
         defaults:
             run:
-                working-directory: envs/dev
+                working-directory: Infra-tf/envs/dev
         steps:
             - uses: actions/checkout@v5
 
@@ -159,7 +159,7 @@ jobs:
             name: dev # ← approval gate for destroy too
         defaults:
             run:
-                working-directory: envs/dev
+                working-directory: Infra-tf/envs/dev
         steps:
             - uses: actions/checkout@v5
 
@@ -189,7 +189,7 @@ jobs:
                   terraform destroy \
                   -var="db_password=${{ secrets.DEV_DB_PASSWORD }}" \
                   -var="jwt_secret=${{ secrets.DEV_JWT_SECRET }}" \
-                  -var="github_org=${{ vars.GH_ORG }}" \
+                  -var="github_repo=${{ vars.GH_REPO }}" \
                   -auto-approve \
                   -no-color
 
