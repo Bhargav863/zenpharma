@@ -102,7 +102,7 @@ jobs:
             - name: verify plan file exists
               if: steps.plan.outcome == 'success'
               run: |
-                  if [[ ! -f Infra-tf/envs/dev/tfplan ]]; then
+                  if [[ ! tfplan ]]; then
                       echo "Plan file not found!"
                       exit 1
                   fi
@@ -147,7 +147,7 @@ jobs:
 
             - name: Terraform Apply
               id: apply
-              run: terraform apply -auto-approve -no-color envs/dev/tfplan
+              run: terraform apply -auto-approve -no-color tfplan
 
             - name: Release state lock on failure
               if: failure() || cancelled()
