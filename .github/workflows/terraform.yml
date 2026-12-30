@@ -43,7 +43,7 @@ jobs:
         runs-on: ubuntu-latest
         defaults:
             run:
-                working-directory: envs/dev
+                working-directory: Infra-tf/envs/dev
         steps:
             - uses: actions/checkout@v5
 
@@ -112,7 +112,7 @@ jobs:
             name: dev # ← pauses here and waits for manual approval
         defaults:
             run:
-                working-directory: envs/dev
+                working-directory: Infra-tf/envs/dev
         steps:
             - uses: actions/checkout@v5
 
@@ -159,7 +159,7 @@ jobs:
             name: dev # ← approval gate for destroy too
         defaults:
             run:
-                working-directory: envs/dev
+                working-directory: Infra-tf/envs/dev
         steps:
             - uses: actions/checkout@v5
 
