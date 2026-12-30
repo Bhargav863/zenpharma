@@ -93,12 +93,19 @@ jobs:
                   aws s3 rm s3://${{ vars.TF_STATE_BUCKET }}/envs/dev/terraform.tfstate.tflock || true
 
             - name: upload plan file
-              if: steps.paln.outcome == 'success'
+              if: steps.plan.outcome == 'success'
               uses: actions/upload-artifact@v6
               with:
                   name: tfplan
-                  path: /envs/dev/tfplan
+                  path: Infra-tf/envs/dev/tfplan
                   retention-days: 1
+            - name: verify plan file exists
+              if: steps.plan.outcome == 'success'
+              run: |
+                  if [[ ! -f Infra-tf/envs/dev/tfplan ]]; then
+                      echo "Plan file not found!"
+                      exit 1
+                  fi
     # ── Apply ─────────────────────────────────────────────────────────────────
 
     apply:
