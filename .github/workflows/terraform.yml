@@ -78,7 +78,7 @@ jobs:
                   terraform plan \
                   -var="db_password=${{ secrets.DEV_DB_PASSWORD }}" \
                   -var="jwt_secret=${{ secrets.DEV_JWT_SECRET }}" \
-                  -var="github_org=${{ vars.GH_ORG }}" \
+                  -var="github_repo=${{ vars.GH_ORG }}" \
                   -out=tfplan \
                   -no-color
               continue-on-error: true
@@ -189,7 +189,7 @@ jobs:
                   terraform destroy \
                   -var="db_password=${{ secrets.DEV_DB_PASSWORD }}" \
                   -var="jwt_secret=${{ secrets.DEV_JWT_SECRET }}" \
-                  -var="github_org=${{ vars.GH_ORG }}" \
+                  -var="github_repo=${{ vars.GH_REPO }}" \
                   -auto-approve \
                   -no-color
 
