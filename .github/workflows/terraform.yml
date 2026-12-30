@@ -157,7 +157,7 @@ jobs:
 
             - name: Terraform Apply
               id: apply
-              run: terraform apply -auto-approve -no-color tfplan
+              run: terraform apply -auto-approve -no-color tfplan/tfplan
 
             - name: Release state lock on failure
               if: failure() || cancelled()
