@@ -106,6 +106,8 @@ jobs:
                       echo "Plan file not found!"
                       exit 1
                   fi
+                  echo "Plan file exists!"
+                  ls -lh tfplan
     # ── Apply ─────────────────────────────────────────────────────────────────
 
     apply:
@@ -143,7 +145,15 @@ jobs:
               uses: actions/download-artifact@v6
               with:
                   name: tfplan
-                  path: envs/dev/tfplan
+                  path: Infra-tf/envs/dev/tfplan
+            - name: Verify downloaded plan
+              run: |
+                  echo "Current directory:"
+                  pwd
+                  echo "Files in current directory:"
+                  ls -lah
+                  echo "Checking Terraform plan:"
+                  ls -lh tfplan
 
             - name: Terraform Apply
               id: apply
