@@ -23,9 +23,7 @@ provider "aws" {
 
   default_tags { #Every resource Terraform creates will automatically get these tags.
     tags = {
-      Project     = "pharma"
-      environment = "dev"
-      managedby   = "terraform"
+      managedby = "terraform"
     }
   }
 }
