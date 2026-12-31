@@ -19,7 +19,7 @@ terraform {
 }
 
 provider "aws" {
-  region = "ap-south-1"
+  region = "us-east-1"
 
   default_tags { #Every resource Terraform creates will automatically get these tags.
     tags = {
