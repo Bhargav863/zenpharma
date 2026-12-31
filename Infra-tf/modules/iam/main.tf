@@ -9,13 +9,13 @@ data "aws_iam_policy_document" "eso_assume_role" {
     effect  = "Allow"
 
     condition {
-      test     = "stringEquals"
+      test     = "StringEquals"
       variable = "${replace(var.oidc_provider_url, "https://", "")}:aud"
       values   = ["sts.amazonaws.com"]
     }
 
     condition {
-      test     = "stringEquals"
+      test     = "StringEquals"
       variable = "${replace(var.oidc_provider_url, "https://", "")}:sub"
       values   = ["system:serviceaccount:external-secrets:external-secrets"]
     }
